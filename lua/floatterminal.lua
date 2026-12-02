@@ -36,24 +36,17 @@ local function sync_terminal_cwd()
   end
 end
 
-local function sync_terminal_cwd()
-  if not vim.api.nvim_buf_is_valid(state.floating.buf) then return end
-  local term_cwd = get_terminal_cwd(state.floating.buf)
-  -- vim.notify(string.format('[sync] term_cwd=%s  current=%s', tostring(term_cwd), vim.fn.getcwd()))
-  if term_cwd and term_cwd ~= vim.fn.getcwd() then
-    -- Using the API to change directory globally
-    vim.api.nvim_set_current_dir(term_cwd)
-    -- vim.notify('[sync] changed cwd to ' .. term_cwd)
-  end
-end
-
---- Wires up autocommands so the cwd syncs whenever you leave the terminal,
---- not just when the floating window is toggled closed.
 local function setup_cwd_sync(buf)
   vim.api.nvim_create_autocmd({ 'TermLeave', 'BufLeave' }, {
     buffer = buf,
     callback = sync_terminal_cwd,
   })
+end
+
+local function apply_win_opts(win)
+  vim.wo[win].winhighlight = 'Normal:TerminalBackgroundColor'
+  vim.wo[win].number = true
+  vim.wo[win].relativenumber = true
 end
 
 local function create_floating_window(opts)
@@ -72,7 +65,7 @@ local function create_floating_window(opts)
     style = 'minimal',
   }
   local win = vim.api.nvim_open_win(buf, true, win_config)
-  vim.wo[win].winhighlight = 'Normal:TerminalBackgroundColor'
+  apply_win_opts(win)
   return { buf = buf, win = win }
 end
 
@@ -82,6 +75,7 @@ local toggle_terminal = function()
     if vim.bo[state.floating.buf].buftype ~= 'terminal' then
       -- Start terminal in Neovim's current directory
       vim.cmd.terminal()
+      apply_win_opts(state.floating.win)
       -- Hook cwd sync to this terminal buffer (only needs to be done once)
       setup_cwd_sync(state.floating.buf)
     end

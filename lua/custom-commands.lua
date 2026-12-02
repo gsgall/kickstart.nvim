@@ -68,25 +68,25 @@ local function duplicate_content(direction)
   vim.api.nvim_win_set_cursor(target_win, cursor)
 end
 
-vim.keymap.set('n', '<leader>vsd', function()
+vim.keymap.set('n', '<leader>gdl', function()
   duplicate_content 'l'
   vim.lsp.buf.definition()
 end, { desc = 'Go to definition in a window to the right of the current one' })
 
-vim.keymap.set('n', '<leader>hvsd', function()
+vim.keymap.set('n', '<leader>gdh', function()
   duplicate_content 'h'
   vim.lsp.buf.definition()
 end, { desc = 'Go to definition in a window to the left of the current one' })
 
-vim.keymap.set('n', '<leader>hsd', function()
-  duplicate_content ''
+vim.keymap.set('n', '<leader>gdj', function()
+  duplicate_content 'j'
   vim.lsp.buf.definition()
 end, { desc = 'Go to definition in a window below the current one' })
 
-vim.keymap.set('n', '<leader>khsd', function()
+vim.keymap.set('n', '<leader>gdk', function()
   duplicate_content 'k'
   vim.lsp.buf.definition()
-end, { desc = 'Go to definition in a window below the current one' })
+end, { desc = 'Go to definition in a window above the current one' })
 -- Duplicate current buffer into the right split and move there
 vim.keymap.set('n', '<leader>dh', function() duplicate_content 'h' end, { desc = 'Duplicate buffer into a left split' })
 vim.keymap.set('n', '<leader>dj', function() duplicate_content 'j' end, { desc = 'Duplicate buffer into a lower split' })
