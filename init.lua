@@ -116,6 +116,8 @@ require 'python-snippets'
 require 'python-indent'
 -- [[ Adding the ability to open a floating terminal ]]
 require 'floatterminal'
+-- [[ Adding a config to add a dark mark on column length for ]]
+require 'color-columns'
 -- vim: ts=2 sts=2 sw=2 et
 --
 --
