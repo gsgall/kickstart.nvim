@@ -1,3 +1,4 @@
+vim.opt.shell = 'zsh -l'
 vim.api.nvim_set_hl(0, 'TerminalBackgroundColor', { bg = '#000000' })
 
 local state = {
